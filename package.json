@@ -1,9 +1,14 @@
+
 {
   "name": "5-sekund-przypal-edition",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "netlify dev", "build": "echo 'Static app - ready for Netlify'"},
-  "dependencies": {"@supabase/supabase-js": "^2.49.1", "livekit-server-sdk": "^2.9.6"},
-  "devDependencies": {"netlify-cli": "^17.38.1"}
+  "scripts": {
+    "build": "echo 'Static app - ready for Vercel'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "livekit-server-sdk": "^2.9.6"
+  }
 }
