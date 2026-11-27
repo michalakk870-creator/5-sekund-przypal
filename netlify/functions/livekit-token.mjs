@@ -12,6 +12,15 @@ export async function handler(event) {
     if (!apiKey || !apiSecret || !url) return json(503, { error: 'Kamerki nie są jeszcze skonfigurowane. Uzupełnij LIVEKIT_URL, LIVEKIT_API_KEY i LIVEKIT_API_SECRET w Netlify.' });
     const at = new AccessToken(apiKey, apiSecret, { identity: player.id, name: player.name, ttl: '2h' });
     at.addGrant({ roomJoin: true, room: state.code, canPublish: true, canSubscribe: true, canPublishData: true });
-    return json(200, { url, token: await at.toJwt() });
+    const jwt = await at.toJwt();
+console.log('LiveKit token generated:', {
+  apiKeyPresent: Boolean(apiKey),
+  apiSecretLength: apiSecret?.length,
+  url,
+  room: state.code,
+  identity: player.id,
+  tokenLength: jwt.length
+});
+return json(200, { url, token: jwt });
   } catch (e) { return json(500, { error: errorMessage(e) }); }
 }
