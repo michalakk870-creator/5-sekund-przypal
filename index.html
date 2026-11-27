@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909"><title>5 SEKUND — PRZYPAŁ EDITION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div><header class="top"><a class="brand" href="/"><span>5</span> SEKUND <i>PRZYPAŁ EDITION</i></a><div class="live"><b></b> GRA ONLINE</div></header>
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero"><div class="eyebrow">GRA IMPREZOWA • 2–20 GRACZY</div><h1>MASZ TYLKO<br><em>5 SEKUND?</em></h1><p>Odpowiadaj szybko. Nie myśl za dużo. Nie rób przypału… albo właśnie rób.</p></div>
+      <div class="home-grid"><article class="panel create"><div class="tag">01 / NOWA ROZGRYWKA</div><h2>Załóż pokój</h2><label>TWÓJ NICK</label><input id="createName" maxlength="18" placeholder="np. Król Przypału" autocomplete="nickname"><button id="createBtn" class="btn primary">UTWÓRZ POKÓJ <span>↗</span></button></article>
+      <article class="panel join"><div class="tag">02 / MASZ KOD?</div><h2>Dołącz do ekipy</h2><label>TWÓJ NICK</label><input id="joinName" maxlength="18" placeholder="Jak mamy Cię wołać?" autocomplete="nickname"><label>KOD POKOJU</label><input id="joinCode" maxlength="6" placeholder="ABC123" class="code-input"><button id="joinBtn" class="btn secondary">DOŁĄCZ DO GRY <span>→</span></button></article></div>
+      <div class="rules"><span>JAK TO DZIAŁA?</span><p>6 sekund na odpowiedź • Ekipa głosuje • Punkt za większość głosów „zaliczone” • Wygrywa największy kozak</p></div>
+    </section>
+
+    <section id="room" class="screen">
+      <div class="room-head"><div><div class="tag">POKÓJ GRY</div><h2 id="roomTitle">POKÓJ <strong>------</strong></h2></div><div class="room-actions"><button id="copyCode" class="btn small secondary">KOPIUJ KOD</button><button id="leaveBtn" class="btn small ghost">WYJDŹ</button></div></div>
+      <div class="room-layout"><div class="main-col">
+        <article class="panel game-panel"><div class="panel-head"><span id="phaseLabel">OCZEKIWANIE NA GRACZY</span><span id="roundLabel" class="muted">LOBBY</span></div>
+          <div id="lobbyView"><div class="lobby-title">EKIPA ZBIERA SIĘ DO GRY</div><p class="muted">Wyślij kod znajomym. Gdy wszyscy będą gotowi, host odpala rozgrywkę.</p><div class="big-code" id="bigCode">------</div><div id="lobbyPlayers" class="lobby-players"></div><button id="startBtn" class="btn primary wide hidden">ODPALAMY TO <span>↗</span></button><div id="waitHost" class="muted center hidden">Czekamy, aż host rozpocznie grę…</div></div>
+          <div id="gameView" class="hidden"><div class="turnline"><span id="turnName">TERAZ GRA:</span><span id="timer" class="timer">6</span></div><div class="question" id="question">Wymień 3 rzeczy…</div><div id="answerArea" class="answer-area hidden"><input id="answerInput" maxlength="180" placeholder="Twoja odpowiedź…"><button id="answerBtn" class="btn primary">WYŚLIJ</button></div><div id="votingArea" class="voting-area hidden"><div class="answer-caption">ODPOWIEDŹ GRACZA</div><div class="answer-text" id="answerText"></div><div id="voteButtons" class="vote-buttons"><button id="yesBtn" class="btn yes">✓ ZALICZAM</button><button id="noBtn" class="btn no">✕ NIE ZALICZAM</button></div><div id="voteStatus" class="muted"></div><button id="nextBtn" class="btn primary wide hidden">NASTĘPNY GRACZ →</button></div></div>
+          <div id="finishedView" class="hidden"><div class="finished-title">KONIEC GRY.</div><p class="muted">Oto ludzie, którzy dziś najmniej się skompromitowali.</p><div id="finalScores" class="scores"></div><button id="restartBtn" class="btn primary wide">ZAGRAJ PONOWNIE</button></div>
+        </article>
+        <article class="panel cams-panel"><div class="panel-head"><span>KAMERKI EKIPY</span><span class="muted">WŁĄCZ KAMERĘ, ŻEBY BYŁO ŚMIESZNIEJ</span></div><div id="videoGrid" class="video-grid"><div class="cam-placeholder"><div class="cam-icon">◎</div><span>ŁĄCZENIE Z KAMERĄ…</span></div></div><div class="media-controls"><button id="camBtn" class="btn small secondary">📷 WŁĄCZ KAMERĘ</button><button id="micBtn" class="btn small secondary">🎙 WŁĄCZ MIKROFON</button><span id="mediaStatus" class="muted">Kamera i mikrofon są opcjonalne.</span></div></article>
+      </div><aside class="panel side-panel"><div class="panel-head"><span>GRACZE</span><span id="playerCount" class="muted">0/20</span></div><div id="playerList" class="player-list"></div><div class="side-note">💀 <b>ZASADA EKIPY</b><p>Nie spinajcie się o punkty. To tylko gra… chyba.</p></div></aside></div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+  <footer>5 SEKUND <span>•</span> PRZYPAŁ EDITION <span>•</span> ZRÓB SOBIE WSTYD</footer>
+  <script type="module" src="app.js"></script>
+</body></html>
